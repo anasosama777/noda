@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths-ignore:
       - index.html
+      - manifest.webmanifest
+      - sw.js
+      - icon.svg
 permissions:
   contents: write
 jobs:
@@ -14,14 +17,17 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch the app build
         run: |
-          curl -fsSL -o index.html "https://pointed-apogee-v3uzy.ship.place/"
-          test -s index.html
-          ls -l index.html
+          base="https://puddle-ear-zbhit.ship.place"
+          for f in index.html manifest.webmanifest sw.js icon.svg; do
+            curl -fsSL -o "$f" "$base/$f"
+            test -s "$f"
+          done
+          ls -l index.html manifest.webmanifest sw.js icon.svg
           sha256sum index.html
       - name: Commit it
         run: |
           git config user.name "noda seed"
           git config user.email "actions@users.noreply.github.com"
-          git add index.html
-          git commit -m "Add NODA app build"
+          git add -A
+          git commit -m "Add NODA app build" || echo "nothing to commit"
           git push
