@@ -1,0 +1,27 @@
+name: seed app
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - index.html
+permissions:
+  contents: write
+jobs:
+  seed:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the app build
+        run: |
+          curl -fsSL -o index.html "https://pointed-apogee-v3uzy.ship.place/"
+          test -s index.html
+          ls -l index.html
+          sha256sum index.html
+      - name: Commit it
+        run: |
+          git config user.name "noda seed"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html
+          git commit -m "Add NODA app build"
+          git push
