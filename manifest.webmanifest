@@ -1,0 +1,13 @@
+{
+  "name": "NODA — طفلك هو بطل الحكاية",
+  "short_name": "NODA",
+  "description": "حوّل صورة طفلك إلى قصة مصورة من 12 صفحة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1330",
+  "theme_color": "#1b2a6b",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
